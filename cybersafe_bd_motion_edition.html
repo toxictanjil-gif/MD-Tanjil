@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSafe BD — Think Before You Click</title>
+  <meta name="description" content="CyberSafe BD is a free cybersecurity awareness project helping students learn about phishing, account security, privacy and safer digital habits.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP & ScrollTrigger for Motion Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <style>
+    :root {
+      --color-bg: #090d17;
+      --color-bg-elevated: #101833;
+      --color-accent: #34d6f2;
+      --color-safe: #34d399;
+      --color-warn: #f5a524;
+      --color-danger: #f2555f;
+    }
+    body {
+      background-color: var(--color-bg);
+      color: #edf1fb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(16, 24, 51, 0.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(237, 241, 251, 0.1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #34d6f2 0%, #7c8cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .blob {
+      filter: blur(80px);
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-black">
+
+  <!-- Background Glowing Blobs for Motion Vibe -->
+  <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+    <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyan-600/20 rounded-full blob animate-pulse"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-indigo-600/15 rounded-full blob animate-pulse" style="animation-duration: 6s;"></div>
+  </div>
+
+  <!-- Skip Link -->
+  <a class="sr-only focus:not-sr-only absolute top-4 left-4 z-50 px-4 py-2 bg-cyan-400 text-black font-bold rounded-lg" href="#main-content">Skip to main content</a>
+
+  <!-- Header / Navigation -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-card border-b border-white/5 transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#home" class="text-xl font-bold flex items-center gap-2">
+        <span class="text-2xl">🛡️</span>
+        <span>CyberSafe <span class="text-cyan-400">BD</span></span>
+      </a>
+      
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#home" class="hover:text-cyan-400 transition">Home</a>
+        <a href="#learn" class="hover:text-cyan-400 transition">Learn</a>
+        <a href="#red-flags" class="hover:text-cyan-400 transition">Practice</a>
+        <a href="#quiz" class="hover:text-cyan-400 transition">Quiz</a>
+        <a href="#about" class="hover:text-cyan-400 transition">About</a>
+        <a href="#faq" class="hover:text-cyan-400 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="#quiz" class="bg-cyan-400 hover:bg-cyan-300 text-black px-5 py-2.5 rounded-full font-bold text-sm shadow-lg shadow-cyan-500/20 transition transform hover:scale-105">
+          Take the Quiz
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-28 px-6 relative">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center hero-container">
+        <div class="hero-content">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-6">
+            ✨ Free student-led cybersecurity awareness project
+          </span>
+          <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+            Think Before You Click.
+          </h1>
+          <p class="text-lg text-gray-400 max-w-xl mb-8 leading-relaxed">
+            CyberSafe BD helps students recognize phishing attempts, protect their accounts, and build safer everyday habits online — explained simply, without jargon.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#learn" class="bg-white text-gray-900 px-8 py-4 rounded-full font-bold hover:bg-gray-100 transition shadow-xl transform hover:-translate-y-1">
+              Start Learning
+            </a>
+            <a href="#quiz" class="glass-card hover:bg-white/10 px-8 py-4 rounded-full font-bold transition">
+              Take the Quiz
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Animated Panel -->
+        <div class="hero-panel flex justify-center">
+          <div class="glass-card p-6 rounded-3xl w-full max-w-sm shadow-2xl border border-cyan-500/20">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="text-xs font-mono font-semibold tracking-wider text-emerald-300 uppercase">Account status: Protected</span>
+            </div>
+            <div class="text-5xl text-center my-6 filter drop-shadow-[0_0_15px_rgba(52,214,242,0.4)]">🔒</div>
+            <ul class="space-y-3 text-sm text-gray-300 border-t border-white/10 pt-4 font-mono">
+              <li class="flex items-center gap-2"><span>✔️</span> Unique password in use</li>
+              <li class="flex items-center gap-2"><span>✔️</span> Two-factor authentication on</li>
+              <li class="flex items-center gap-2 text-amber-300"><span>⚠️</span> Unexpected login link — verify sender</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why It Matters Section -->
+    <section id="why-it-matters" class="py-24 px-6 max-w-7xl mx-auto motion-section">
+      <div class="text-center mb-16">
+        <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">Why it matters</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-3 mb-4">Cybersecurity isn't just for adults or IT professionals.</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Students spend hours a day online — making them targets for digital scams. Simple habits protect you.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card p-8 rounded-3xl hover:border-cyan-500/50 transition duration-300 group">
+          <div class="text-3xl mb-4 group-hover:scale-110 transition">🔐</div>
+          <h3 class="text-xl font-bold mb-2">Protect Accounts</h3>
+          <p class="text-gray-400 text-sm">Keep the accounts you rely on for school and messaging securely in your control.</p>
+        </div>
+        <div class="glass-card p-8 rounded-3xl hover:border-cyan-500/50 transition duration-300 group">
+          <div class="text-3xl mb-4 group-hover:scale-110 transition">🎣</div>
+          <h3 class="text-xl font-bold mb-2">Recognize Phishing</h3>
+          <p class="text-gray-400 text-sm">Spot warning signs of fraudulent messages designed to steal information.</p>
+        </div>
+        <div class="glass-card p-8 rounded-3xl hover:border-cyan-500/50 transition duration-300 group">
+          <div class="text-3xl mb-4 group-hover:scale-110 transition">🕵️</div>
+          <h3 class="text-xl font-bold mb-2">Personal Privacy</h3>
+          <p class="text-gray-400 text-sm">Understand what's safe to share online and what should remain strictly private.</p>
+        </div>
+        <div class="glass-card p-8 rounded-3xl hover:border-cyan-500/50 transition duration-300 group">
+          <div class="text-3xl mb-4 group-hover:scale-110 transition">🧭</div>
+          <h3 class="text-xl font-bold mb-2">Safer Habits</h3>
+          <p class="text-gray-400 text-sm">Small consistent digital hygiene habits are more powerful than a single big fix.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn Section -->
+    <section id="learn" class="py-24 px-6 max-w-7xl mx-auto motion-section">
+      <div class="text-center mb-16">
+        <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">Learn</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-3 mb-4">Six core student cybersecurity topics</h2>
+        <p class="text-gray-400 max-w-xl mx-auto">Written for absolute beginners — no complex tech background needed.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-4">🎣</div>
+            <h3 class="text-xl font-bold mb-3">Phishing</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Pretending to be a trusted source (banks, schools) to trick you into clicking malicious links or sharing passwords.</p>
+          </div>
+          <a href="#red-flags" class="text-cyan-400 font-semibold text-sm hover:underline">Learn more →</a>
+        </div>
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-4">🔑</div>
+            <h3 class="text-xl font-bold mb-3">Password Security</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Reusing passwords lets one leak compromise everything. Every account deserves a unique, strong password.</p>
+          </div>
+          <a href="#faq" class="text-cyan-400 font-semibold text-sm hover:underline">Learn more →</a>
+        </div>
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-4">📲</div>
+            <h3 class="text-xl font-bold mb-3">Two-Factor Auth (2FA)</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Adds a second verification step, like a mobile code, stopping intruders even if a password is leaked.</p>
+          </div>
+          <a href="#faq" class="text-cyan-400 font-semibold text-sm hover:underline">Learn more →</a>
+        </div>
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-4">🔄</div>
+            <h3 class="text-xl font-bold mb-3">Software Updates</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Updates patch known security vulnerabilities before attackers can exploit them on your apps and devices.</p>
+          </div>
+          <a href="#faq" class="text-cyan-400 font-semibold text-sm hover:underline">Learn more →</a>
+        </div>
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-4">🎭</div>
+            <h3 class="text-xl font-bold mb-3">Social Engineering</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Manipulating human psychology via trust or artificial urgency instead of hacking technical systems directly.</p>
+          </div>
+          <a href="#red-flags" class="text-cyan-400 font-semibold text-sm hover:underline">Learn more →</a>
+        </div>
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-4">🕶️</div>
+            <h3 class="text-xl font-bold mb-3">Digital Privacy</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">What you post can persist and travel far. Thinking ahead protects your personal reputation and safety.</p>
+          </div>
+          <a href="#faq" class="text-cyan-400 font-semibold text-sm hover:underline">Learn more →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spot the Red Flags Section -->
+    <section id="red-flags" class="py-24 px-6 max-w-7xl mx-auto motion-section">
+      <div class="text-center mb-16">
+        <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">Practice</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-3 mb-4">Spot the Red Flags</h2>
+        <p class="text-gray-400 max-w-xl mx-auto">Examine this fictional phishing example created for educational safety training.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Fake Message Box -->
+        <div class="glass-card p-8 rounded-3xl border border-red-500/20 shadow-2xl">
+          <span class="px-3 py-1 bg-amber-500/20 text-amber-300 font-mono text-xs rounded-full inline-block mb-4">Educational Phishing Sample</span>
+          <div class="flex justify-between text-xs font-mono text-gray-400 border-b border-white/10 pb-3 mb-4">
+            <span>From: support@secure-check-verify.example</span>
+            <span>Just now</span>
+          </div>
+          <p class="text-sm md:text-base leading-relaxed text-gray-200">
+            <mark class="bg-red-500/20 text-red-300 px-1 rounded">URGENT:</mark> Your student account requires verification within 24 hours or it will be <mark class="bg-red-500/20 text-red-300 px-1 rounded">suspended</mark>. <mark class="bg-red-500/20 text-red-300 px-1 rounded">Click the link below</mark> and enter your credentials.
+          </p>
+          <div class="mt-4 p-3 bg-black/40 rounded-xl font-mono text-xs text-red-400 break-all border border-red-500/30">
+            http://secure-check-verify.example/confirm-account
+          </div>
+        </div>
+
+        <!-- Flag Explanations -->
+        <ul class="space-y-4">
+          <li class="flex gap-4 items-start glass-card p-4 rounded-2xl">
+            <span class="w-8 h-8 rounded-full bg-cyan-500 text-black font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h4 class="font-bold text-white">Artificial Urgency</h4>
+              <p class="text-sm text-gray-400">Pressure tactics and threats of account suspension force rushed decisions.</p>
+            </div>
+          </li>
+          <li class="flex gap-4 items-start glass-card p-4 rounded-2xl">
+            <span class="w-8 h-8 rounded-full bg-cyan-500 text-black font-bold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h4 class="font-bold text-white">Suspicious Sender</h4>
+              <p class="text-sm text-gray-400">Random domains mimicking official IT support desks.</p>
+            </div>
+          </li>
+          <li class="flex gap-4 items-start glass-card p-4 rounded-2xl">
+            <span class="w-8 h-8 rounded-full bg-cyan-500 text-black font-bold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h4 class="font-bold text-white">Credential Harvesting Link</h4>
+              <p class="text-sm text-gray-400">Directing you to external pages asking for sensitive login info.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Quick Quiz Section -->
+    <section id="quiz" class="py-24 px-6 max-w-4xl mx-auto motion-section">
+      <div class="text-center mb-12">
+        <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">Test yourself</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Quick Cybersecurity Quiz</h2>
+        <p class="text-gray-400 text-sm">Check what you've learned. No data is stored or recorded.</p>
+      </div>
+
+      <div class="glass-card p-8 md:p-12 rounded-3xl shadow-2xl border border-cyan-500/20" id="quiz-box">
+        <div id="quiz-question-container">
+          <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-4">
+            <span id="quiz-step">Question 1 of 3</span>
+          </div>
+          <h3 id="quiz-question" class="text-xl font-bold mb-6">What is the main goal of a phishing attack?</h3>
+          <div id="quiz-options" class="space-y-3">
+            <!-- Dynamically injected via script -->
+          </div>
+        </div>
+        <div id="quiz-result" class="hidden text-center py-8">
+          <h3 class="text-2xl font-bold mb-4 text-cyan-400">Quiz Completed! 🎉</h3>
+          <p id="quiz-score-text" class="text-lg text-gray-300 mb-6"></p>
+          <button onclick="restartQuiz()" class="bg-cyan-400 hover:bg-cyan-300 text-black font-bold px-8 py-3 rounded-full transition">Restart Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 px-6 max-w-4xl mx-auto motion-section">
+      <div class="text-center mb-16">
+        <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">FAQ</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-3">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="glass-card p-6 rounded-2xl cursor-pointer group">
+          <summary class="font-bold text-lg flex justify-between items-center text-white">
+            What is phishing?
+            <span class="group-open:rotate-180 transition text-cyan-400">▼</span>
+          </summary>
+          <p class="mt-4 text-gray-400 text-sm leading-relaxed">Phishing is a deceptive attempt by scammers posing as trusted entities to steal sensitive info or passwords.</p>
+        </details>
+        <details class="glass-card p-6 rounded-2xl cursor-pointer group">
+          <summary class="font-bold text-lg flex justify-between items-center text-white">
+            Should I share my password with a friend?
+            <span class="group-open:rotate-180 transition text-cyan-400">▼</span>
+          </summary>
+          <p class="mt-4 text-gray-400 text-sm leading-relaxed">Never. Passwords should remain strictly private, even with close friends, to retain full accountability.</p>
+        </details>
+        <details class="glass-card p-6 rounded-2xl cursor-pointer group">
+          <summary class="font-bold text-lg flex justify-between items-center text-white">
+            What should I do if I click a suspicious link?
+            <span class="group-open:rotate-180 transition text-cyan-400">▼</span>
+          </summary>
+          <p class="mt-4 text-gray-400 text-sm leading-relaxed">Immediately close the window, do not type any credentials, change your password securely, and notify an admin or teacher.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-12 text-center text-gray-500 text-sm">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2 font-bold text-white">
+        <span>🛡️</span> CyberSafe BD
+      </div>
+      <p>&copy; 2026 CyberSafe BD. Educational project for digital safety.</p>
+    </div>
+  </footer>
+
+  <!-- Motion & Interactive Script -->
+  <script>
+    // Register GSAP ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero Entry Animation
+    window.addEventListener('load', () => {
+      gsap.from(".hero-content > *", {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.2,
+        ease: "power3.out"
+      });
+      gsap.from(".hero-panel", {
+        scale: 0.9,
+        opacity: 0,
+        duration: 1.2,
+        delay: 0.3,
+        ease: "power3.out"
+      });
+    });
+
+    // Scroll Animations for Sections
+    gsap.utils.toArray(".motion-section").forEach((section) => {
+      gsap.from(section.children, {
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
+        },
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out"
+      });
+    });
+
+    // Interactive Quiz Logic
+    const quizData = [
+      {
+        question: "What is the safest action when you receive an unexpected message with an urgent link?",
+        options: [
+          "Click it immediately to verify",
+          "Ignore and do not click suspicious links",
+          "Forward it to all your friends"
+        ],
+        correct: 1
+      },
+      {
+        question: "Why should you use two-factor authentication (2FA)?",
+        options: [
+          "It makes login slower",
+          "It adds an extra security layer beyond just a password",
+          "It is required by gaming platforms only"
+        ],
+        correct: 1
+      },
+      {
+        question: "Is personalizing a message with your name proof that it's safe?",
+        options: [
+          "Yes, scammers cannot know names",
+          "No, attackers easily find names online",
+          "Only if sent via email"
+        ],
+        correct: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("quiz-question");
+    const optionsEl = document.getElementById("quiz-options");
+    const stepEl = document.getElementById("quiz-step");
+    const quizBox = document.getElementById("quiz-question-container");
+    const resultBox = document.getElementById("quiz-result");
+    const scoreText = document.getElementById("quiz-score-text");
+
+    function loadQuiz() {
+      const q = quizData[currentQuestion];
+      stepEl.innerText = `Question ${currentQuestion + 1} of ${quizData.length}`;
+      questionEl.innerText = q.question;
+      optionsEl.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "w-full text-left p-4 rounded-2xl glass-card hover:border-cyan-400 transition text-sm font-medium text-gray-200";
+        btn.innerText = opt;
+        btn.onclick = () => selectAnswer(idx);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIdx) {
+      const q = quizData[currentQuestion];
+      if (selectedIdx === q.correct) {
+        score++;
+      }
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuiz();
+      } else {
+        quizBox.classList.add("hidden");
+        resultBox.classList.remove("hidden");
+        scoreText.innerText = `You scored ${score} out of ${quizData.length}! Great job learning cybersecurity fundamentals.`;
+      }
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      resultBox.classList.add("hidden");
+      quizBox.classList.remove("hidden");
+      loadQuiz();
+    }
+
+    loadQuiz();
+  </script>
+</body>
+</html>
